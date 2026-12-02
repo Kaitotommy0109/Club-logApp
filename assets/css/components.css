@@ -34,3 +34,43 @@
 .club-name { font-size: 1.1rem; font-weight: bold; }
 .club-card .arrow { color: var(--orange-dark); font-size: 1.4rem; }
 .badge { display: inline-block; padding: 2px 8px; margin-left: 8px; border-radius: 999px; background: var(--ink); color: var(--orange); font-size: 0.75rem; font-weight: bold; }
+
+/* 折りたたみボタン(<details>) */
+.fold { margin: 12px 0; }
+.fold > summary {
+  list-style: none; display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 11px 16px; font-size: 1rem; font-weight: bold;
+  border-radius: 999px; cursor: pointer; user-select: none;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "▼"; font-size: 0.7em; }
+.fold[open] > summary::after { content: "▲"; }
+.fold > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.fold-primary > summary { background: var(--orange); color: var(--ink); }
+.fold-primary > summary:hover { background: #ffa033; }
+.fold-outline > summary { background: #fff; color: var(--orange-dark); border: 2px solid var(--orange); padding: 9px 16px; }
+.fold-outline > summary:hover { background: #fff4e5; }
+.fold-body { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; }
+
+/* フォームの項目 */
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row .field { flex: 1 1 120px; }
+textarea.input { min-height: 80px; resize: vertical; }
+
+/* 団体トップ:サムネイル */
+.hero { width: 100%; background: #ddd; }
+.hero img { display: block; width: 100%; max-height: 280px; object-fit: cover; }
+
+/* 予定表 */
+.event-date { font-size: 1rem; margin: 20px 0 8px; display: flex; align-items: center; }
+.event {
+  display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; padding: 12px 14px;
+  background: var(--card); border-radius: 12px; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+  border-left: 6px solid var(--orange);
+}
+.event-time { font-weight: bold; color: var(--orange-dark); font-size: 0.9rem; }
+.event-title { font-weight: bold; font-size: 1.05rem; }
+.event-meta { color: var(--muted); font-size: 0.9rem; }
+.event-note { margin: 4px 0 0; font-size: 0.9rem; white-space: pre-wrap; }
+.event-actions { display: flex; gap: 8px; margin-top: 8px; }
