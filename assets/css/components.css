@@ -74,3 +74,36 @@ textarea.input { min-height: 80px; resize: vertical; }
 .event-meta { color: var(--muted); font-size: 0.9rem; }
 .event-note { margin: 4px 0 0; font-size: 0.9rem; white-space: pre-wrap; }
 .event-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+/* 動画一覧 */
+.container-wide { max-width: 960px; }
+.btn-block { display: flex; width: 100%; }
+.btn-danger { background: #fff; color: var(--danger); border-color: var(--danger); }
+.btn-danger:hover { background: #fdecef; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 4px; }
+.filters .grow { flex: 1 1 240px; }
+.filters select.input { width: auto; max-width: 200px; }
+.check { display: flex; gap: 6px; align-items: center; font-size: 0.9rem; }
+
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+.video-grid > p { grid-column: 1 / -1; }
+.video-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--card); border-radius: 12px; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+}
+.video-thumb, .video-thumb-empty { display: block; width: 100%; aspect-ratio: 16 / 9; background: #333; cursor: pointer; }
+.video-thumb { object-fit: cover; }
+.video-thumb-empty { display: flex; align-items: center; justify-content: center; color: #fff; }
+.video-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; }
+.video-title { font-weight: bold; }
+.video-sub { margin: 0; font-size: 0.9rem; }
+.video-date { margin: 0; font-size: 0.75rem; color: var(--muted); text-align: right; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { border: 0; padding: 2px 10px; border-radius: 999px; background: #ece7de; color: var(--ink); font: inherit; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
+.chip:hover { background: var(--orange); }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.panel { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.panel label { display: flex; gap: 6px; align-items: center; }
+.folder-row { display: flex; gap: 6px; align-items: center; }
+.folder-row > span { flex: 1; }

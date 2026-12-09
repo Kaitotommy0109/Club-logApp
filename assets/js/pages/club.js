@@ -236,6 +236,7 @@ if (ctx) {
   renderHeader(ctx.user);
   document.title = ctx.club.name;
   document.getElementById("club-name").textContent = ctx.club.name;
+  document.getElementById("videos-link").href = "videos.html?club=" + encodeURIComponent(ctx.clubId);
   renderHero();
   if (ctx.isAdmin) buildThumbnailForm();
   buildEventForm();
