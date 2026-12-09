@@ -111,3 +111,15 @@ textarea.input { min-height: 80px; resize: vertical; }
 /* 表示名 */
 .site-header .user a { color: #fff; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .video-by { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+/* 出欠確認 */
+.att { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.att-buttons { display: flex; gap: 6px; }
+.att-btn { flex: 1; padding: 8px 4px; border: 2px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-weight: bold; cursor: pointer; }
+.att-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.att-btn.on-yes { background: #e3f4e6; border-color: #2e7d32; color: #1b5e20; }
+.att-btn.on-maybe { background: #fff4d6; border-color: #c77700; color: #7a4a00; }
+.att-btn.on-no { background: #fdecef; border-color: #b00020; color: #7d0017; }
+.att-note { padding: 7px 10px; font-size: 0.9rem; }
+.att-detail summary { cursor: pointer; font-size: 0.9rem; color: var(--muted); }
+.att-line { margin: 4px 0 0; font-size: 0.85rem; }
