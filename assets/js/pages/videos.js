@@ -2,6 +2,7 @@ import { db } from "../supabase.js";
 import { loadClubContext } from "../club-context.js";
 import { el, renderHeader, setMessage } from "../ui.js";
 import { getYouTubeId, isYouTubeUrl } from "../lib/youtube.js";
+import { loadNames, nameOf } from "../profiles.js";
 
 // ---------- 状態(先に宣言しておく) ----------
 const postBox = document.getElementById("post-box");
@@ -12,6 +13,7 @@ const gridBox = document.getElementById("video-grid");
 
 let ctx = null;
 let allVideos = [];                    // 取得した動画すべて
+let names = new Map();                 // ユーザーid -> 表示名
 let allFolders = [];                   // グループ [{id, name, created_by}]
 const videoFolders = new Map();        // 動画id -> 入っているグループidの Set
 const filters = { q: "", month: "", folder: "", mine: false };
@@ -72,7 +74,7 @@ function buildPostForm() {
 
 // ---------- 検索・絞り込み ----------
 function buildFilterBar() {
-  const q = el("input", { class: "input", type: "search", placeholder: "キーワードで探す(スペースで複数指定)" });
+  const q = el("input", { class: "input", type: "search", placeholder: "キーワードで探す(投稿者名もOK。スペースで複数指定)" });
   monthSelect = el("select", { class: "input" });
   folderSelect = el("select", { class: "input" });
   const mine = el("input", { type: "checkbox", id: "mine-only" });
@@ -119,7 +121,7 @@ function updateFolderOptions() {
 function matches(v) {
   const words = filters.q.trim().toLowerCase().split(/[\s\u3000]+/).filter(Boolean);
   if (words.length) {
-    const text = [v.title, v.comment, v.score].filter(Boolean).join(" ").toLowerCase();
+    const text = [v.title, v.comment, v.score, nameOf(names, v.created_by)].filter(Boolean).join(" ").toLowerCase();
     if (!words.every(w => text.includes(w))) return false;
   }
   if (filters.month && !(v.played_on || "").startsWith(filters.month)) return false;
@@ -179,6 +181,7 @@ function createCard(v) {
     }, f.name)));
   body.append(chips);
 
+  body.append(el("p", { class: "video-by" }, "投稿:" + nameOf(names, v.created_by)));
   if (v.played_on) body.append(el("p", { class: "video-date" }, v.played_on.replace(/-/g, "/")));
 
   const actions = el("div", { class: "card-actions" },
@@ -279,13 +282,15 @@ function renderFolderManager() {
 
 // ---------- 読み込み ----------
 async function loadAll() {
-  const [vr, fr, lr] = await Promise.all([
+  const [vr, fr, lr, nm] = await Promise.all([
     db.from("videos").select("*").eq("club_id", ctx.clubId)
       .order("played_on", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false }),
     db.from("folders").select("*").eq("club_id", ctx.clubId).order("name"),
-    db.from("folder_videos").select("video_id, folder_id")
+    db.from("folder_videos").select("video_id, folder_id"),
+    loadNames()
   ]);
+  names = nm;
 
   if (vr.error) { gridBox.replaceChildren(el("p", { class: "msg error" }, "動画を読み込めませんでした。ページを更新してください。")); return; }
   allVideos = vr.data;

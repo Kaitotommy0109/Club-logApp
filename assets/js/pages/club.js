@@ -1,6 +1,7 @@
 import { db } from "../supabase.js";
 import { loadClubContext } from "../club-context.js";
 import { el, renderHeader, setMessage } from "../ui.js";
+import { loadNames, nameOf } from "../profiles.js";
 
 // ---------- 状態(先に宣言しておく) ----------
 const heroBox = document.getElementById("hero");
@@ -11,6 +12,7 @@ const pastBox = document.getElementById("past-box");
 
 let ctx = null;
 let events = [];
+let names = new Map();                 // ユーザーid -> 表示名
 let editingId = null;
 let pastOpen = false;
 let fDate, fStart, fEnd, fTitle, fPlace, fNote, saveBtn, cancelBtn, formMsg, formDetails, formSummary;
@@ -214,6 +216,7 @@ function eventCard(ev) {
   );
   if (ev.place) card.append(el("span", { class: "event-meta" }, "場所:" + ev.place));
   if (ev.note) card.append(el("p", { class: "event-note" }, ev.note));
+  card.append(el("span", { class: "event-meta" }, "登録:" + nameOf(names, ev.created_by)));
 
   if (ev.created_by === ctx.user.id || ctx.isAdmin) {
     card.append(el("div", { class: "event-actions" },
@@ -240,5 +243,6 @@ if (ctx) {
   renderHero();
   if (ctx.isAdmin) buildThumbnailForm();
   buildEventForm();
+  names = await loadNames();
   await loadEvents();
 }

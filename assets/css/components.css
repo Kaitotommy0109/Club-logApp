@@ -107,3 +107,7 @@ textarea.input { min-height: 80px; resize: vertical; }
 .panel label { display: flex; gap: 6px; align-items: center; }
 .folder-row { display: flex; gap: 6px; align-items: center; }
 .folder-row > span { flex: 1; }
+
+/* 表示名 */
+.site-header .user a { color: #fff; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.video-by { margin: 0; font-size: 0.8rem; color: var(--muted); }

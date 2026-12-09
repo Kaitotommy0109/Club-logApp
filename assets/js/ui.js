@@ -19,7 +19,7 @@ export function renderHeader(user) {
   header.replaceChildren(el("a", { class: "brand", href: "index.html" }, APP_NAME));
   if (user) {
     header.append(el("div", { class: "user" },
-      el("span", {}, user.email),
+      el("a", { href: "profile.html", title: "表示名を変更する" }, (user.profile && user.profile.display_name) || user.email),
       el("button", { class: "btn btn-ghost btn-small", type: "button", onclick: () => logout() }, "ログアウト")
     ));
   }
